@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMVPL - Secure Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: 2rem;
+        }
+        .left-section {
+            flex: 1;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .company-tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        .security-features {
+            text-align: left;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        .security-features h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .security-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+        .security-item::before {
+            content: "✓";
+            color: #4ade80;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .right-section {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+        .form-subtitle {
+            color: #718096;
+            font-size: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+        .password-container {
+            position: relative;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #718096;
+            font-size: 1.2rem;
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 0.5rem;
+            width: auto;
+        }
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        .forgot-password {
+            color: #ff6b35;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .login-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: #718096;
+        }
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        .divider span {
+            background: #f8f9fa;
+            padding: 0 1rem;
+            position: relative;
+        }
+        .register-link {
+            text-align: center;
+            color: #718096;
+        }
+        .register-link a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .error-message {
+            background: #fed7d7;
+            color: #742a2a;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #feb2b2;
+            display: none;
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #9ae6b4;
+            display: none;
+        }
+        .security-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: #e6fffa;
+            border-radius: 6px;
+            border: 1px solid #81e6d9;
+        }
+        .security-indicator .icon {
+            color: #00d4aa;
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        .security-indicator .text {
+            color: #234e52;
+            font-size: 0.9rem;
+        }
+        .two-factor-section {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .two-factor-section.active {
+            display: block;
+        }
+        .otp-input {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .otp-input input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .otp-input input:focus {
+            border-color: #ff6b35;
+            outline: none;
+        }
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="left-section">
+            <div>
+                <div class="logo">SMVPL</div>
+                <div class="company-name">SRI MOOKAMBIKA VENTURES PVT LTD</div>
+                <div class="company-tagline">Secure Investments, Guaranteed Returns</div>
+                
+                <div class="security-features">
+                    <h3>🔒 Security Features</h3>
+                    <div class="security-item">256-bit SSL Encryption</div>
+                    <div class="security-item">Two-Factor Authentication</div>
+                    <div class="security-item">Account Lockout Protection</div>
+                    <div class="security-item">Fraud Detection System</div>
+                    <div class="security-item">Secure Payment Processing</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-section">
+            <div class="login-form">
+                <div class="form-header">
+                    <h1 class="form-title">Welcome Back</h1>
+                    <p class="form-subtitle">Sign in to your SMVPL account</p>
+                </div>
+                
+                <div id="error-message" class="error-message"></div>
+                <div id="success-message" class="success-message"></div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address or Phone</label>
+                        <input type="text" id="email" name="email" placeholder="Enter your email or phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-container">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="remember" name="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password" onclick="forgotPassword()">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="login-button">Sign In</button>
+                </form>
+                
+                <div class="two-factor-section" id="twoFactorSection">
+                    <h4>🔐 Two-Factor Authentication</h4>
+                    <p>Please enter the 6-digit code from your authenticator app:</p>
+                    <div class="otp-input">
+                        <input type="text" maxlength="1" oninput="moveToNext(this, 1)">
+                        <input type="text" maxlength="1" oninput="moveToNext(this, 2)">
+                        <input type="text" maxlength="1" oninput="moveToNext(this, 3)">
+                        <input type="text" maxlength="1" oninput="moveToNext(this, 4)">
+                        <input type="text" maxlength="1" oninput="moveToNext(this, 5)">
+                        <input type="text" maxlength="1" oninput="moveToNext(this, 6)">
+                    </div>
+                    <button type="button" class="login-button" onclick="verify2FA()">Verify Code</button>
+                </div>
+                
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                
+                <div class="register-link">
+                    <p>Don't have an account? <a href="index.html" onclick="showRegisterForm()">Create Account</a></p>
+                </div>
+                
+                <div class="security-indicator">
+                    <span class="icon">🔒</span>
+                    <span class="text">Your connection is secured with 256-bit SSL encryption</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            const toggleButton = document.querySelector(".password-toggle");
+            
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleButton.textContent = "🙈";
+            } else {
+                passwordInput.type = "password";
+                toggleButton.textContent = "👁️";
+            }
+        }
+        
+        function moveToNext(currentInput, nextIndex) {
+            const inputs = document.querySelectorAll(".otp-input input");
+            if (currentInput.value.length === 1 && nextIndex < inputs.length) {
+                inputs[nextIndex].focus();
+            }
+        }
+        
+        function showError(message) {
+            document.getElementById("error-message").textContent = message;
+            document.getElementById("error-message").style.display = "block";
+            document.getElementById("success-message").style.display = "none";
+        }
+        
+        function showSuccess(message) {
+            document.getElementById("success-message").textContent = message;
+            document.getElementById("success-message").style.display = "block";
+            document.getElementById("error-message").style.display = "none";
+        }
+        
+        function forgotPassword() {
+            const email = document.getElementById("email").value;
+            if (!email) {
+                showError("Please enter your email address first");
+                return;
+            }
+            showSuccess("Password reset link sent to your email address");
+        }
+        
+        function verify2FA() {
+            const otpInputs = document.querySelectorAll(".otp-input input");
+            const otpCode = Array.from(otpInputs).map(input => input.value).join("");
+            
+            if (otpCode === "123456") {
+                showSuccess("Login successful! Redirecting to dashboard...");
+                setTimeout(() => {
+                    window.location.href = "index.html#dashboard";
+                }, 2000);
+            } else {
+                showError("Invalid 2FA code. Please try again.");
+            }
+        }
+        
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            
+            if (!email || !password) {
+                showError("Please fill in all required fields");
+                return;
+            }
+            
+            if (email === "admin@smvpl.com" && password === "admin123") {
+                document.getElementById("twoFactorSection").classList.add("active");
+                showSuccess("Please enter your 2FA code to continue");
+            } else if (email === "user@smvpl.com" && password === "user123") {
+                showSuccess("Login successful! Redirecting to dashboard...");
+                setTimeout(() => {
+                    window.location.href = "index.html#dashboard";
+                }, 2000);
+            } else {
+                showError("Invalid email or password");
+            }
+        });
+        
+        console.log("Demo Credentials:");
+        console.log("Admin: admin@smvpl.com / admin123 (requires 2FA: 123456)");
+        console.log("User: user@smvpl.com / user123");
+    </script>
+</body>
+</html>

@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMVPL - Secure Investments, Guaranteed Returns</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e1a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(135deg, #1a1f3a 0%, #2d3748 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00d4aa;
+        }
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .nav a:hover, .nav a.active {
+            background: #00d4aa;
+            color: #1a1f3a;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: #00d4aa;
+            color: #1a1f3a;
+        }
+        .btn-primary:hover {
+            background: #00b894;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #e2e8f0;
+            border: 2px solid #00d4aa;
+        }
+        .btn-secondary:hover {
+            background: #00d4aa;
+            color: #1a1f3a;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f3a 50%, #2d3748 100%);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00d4aa, #00b894);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            color: #a0aec0;
+            margin-bottom: 2rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Investment Plans */
+        .plans-section {
+            padding: 4rem 0;
+            background: #1a1f3a;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00d4aa;
+        }
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .plan-card {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d4aa;
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.2);
+        }
+        .plan-card.popular {
+            border-color: #00d4aa;
+            transform: scale(1.05);
+        }
+        .plan-card.popular::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #00d4aa;
+            color: #1a1f3a;
+            padding: 0.5rem;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        .plan-tier {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .bronze { color: #cd7f32; }
+        .silver { color: #c0c0c0; }
+        .gold { color: #ffd700; }
+        .platinum { color: #e5e4e2; }
+        .plan-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00d4aa;
+            margin: 1rem 0;
+        }
+        .plan-return {
+            color: #00d4aa;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        .plan-features li {
+            padding: 0.5rem 0;
+            color: #a0aec0;
+            border-bottom: 1px solid #2d3748;
+        }
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        .plan-features li:before {
+            content: "✓ ";
+            color: #00d4aa;
+            font-weight: bold;
+        }
+        
+        /* Referral Program */
+        .referral-section {
+            padding: 4rem 0;
+            background: #0a0e1a;
+        }
+        .referral-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .referral-tree {
+            background: #1a1f3a;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .tree-level {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .tree-node {
+            background: #00d4aa;
+            color: #1a1f3a;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin: 0 0.5rem;
+            font-weight: bold;
+        }
+        .tree-percentage {
+            color: #00d4aa;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        .referral-info h3 {
+            color: #00d4aa;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .referral-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: #1a1f3a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4aa;
+        }
+        .stat-label {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 2rem 0;
+        }
+        .dashboard.active {
+            display: block;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+        .sidebar {
+            background: #1a1f3a;
+            padding: 2rem;
+            border-radius: 12px;
+            height: fit-content;
+        }
+        .sidebar h4 {
+            color: #00d4aa;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+        .sidebar a {
+            color: #a0aec0;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: block;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: #00d4aa;
+            color: #1a1f3a;
+        }
+        .main-content {
+            background: #1a1f3a;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+        .wallet-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .wallet-card {
+            background: #2d3748;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .wallet-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4aa;
+        }
+        .wallet-label {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+        
+        /* Forms */
+        .form-section {
+            display: none;
+            background: #1a1f3a;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            color: #e2e8f0;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #2d3748;
+            border-radius: 6px;
+            background: #2d3748;
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #00d4aa;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        /* Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .table th, .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #2d3748;
+        }
+        .table th {
+            background: #2d3748;
+            color: #00d4aa;
+            font-weight: 600;
+        }
+        .table td {
+            color: #a0aec0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; }
+            .referral-content { grid-template-columns: 1fr; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav { display: none; }
+        }
+        
+        /* Hidden class */
+
+        /* Footer */
+        .footer {
+            background: #1a1f3a;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .footer-section h4 {
+            color: #00d4aa;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2d3748;
+        }
+        .footer-section p {
+            color: #a0aec0;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-section ul li a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-section ul li a:hover {
+            color: #00d4aa;
+        }
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .contact-info i {
+            color: #00d4aa;
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+        .contact-info span {
+            color: #a0aec0;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid #2d3748;
+        }
+        .social-icon:hover {
+            background: #00d4aa;
+            color: #1a1f3a;
+            border-color: #00d4aa;
+        }
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: center;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        .scroll-to-top:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+        .hidden { display: none !important; }
+        
+        /* Loading spinner */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+        .spinner {
+            border: 3px solid #2d3748;
+            border-top: 3px solid #00d4aa;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">SMVPL</div>
+            <nav class="nav">
+                <a href="#home" class="active">Home</a>
+                <a href="#plans">Investment Plans</a>
+                <a href="#referrals">Referral Program</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn btn-primary" onclick="showRegisterForm()">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Secure Investments, Guaranteed Returns</h1>
+            <p>Join thousands of investors earning consistent returns through our multi-tier investment platform with 5-level referral system</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showRegisterForm()">Start Investing Now</button>
+                <button class="btn btn-secondary" onclick="window.location.href='login.html'">Login to Dashboard</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Plans -->
+    <section id="plans" class="plans-section">
+        <div class="container">
+            <h2 class="section-title">Investment Plans</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-tier bronze">Bronze Plan</div>
+                    <div class="plan-amount">₹399</div>
+                    <div class="plan-return">15% Return</div>
+                    <ul class="plan-features">
+                        <li>6 months investment period</li>
+                        <li>5-level referral commission</li>
+                        <li>Email support</li>
+                        <li>Mobile app access</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('bronze')">Invest Now</button>
+                </div>
+                
+                <div class="plan-card popular">
+                    <div class="plan-tier silver">Silver Plan</div>
+                    <div class="plan-amount">₹999</div>
+                    <div class="plan-return">20% Return</div>
+                    <ul class="plan-features">
+                        <li>6 months investment period</li>
+                        <li>5-level referral commission</li>
+                        <li>Priority support</li>
+                        <li>Advanced analytics</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('silver')">Invest Now</button>
+                </div>
+                
+                <div class="plan-card">
+                    <div class="plan-tier gold">Gold Plan</div>
+                    <div class="plan-amount">₹2,999</div>
+                    <div class="plan-return">25% Return</div>
+                    <ul class="plan-features">
+                        <li>12 months investment period</li>
+                        <li>5-level referral commission</li>
+                        <li>VIP support</li>
+                        <li>Exclusive features</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('gold')">Invest Now</button>
+                </div>
+                
+                <div class="plan-card">
+                    <div class="plan-tier platinum">Platinum Plan</div>
+                    <div class="plan-amount">₹9,999</div>
+                    <div class="plan-return">30% Return</div>
+                    <ul class="plan-features">
+                        <li>12 months investment period</li>
+                        <li>5-level referral commission</li>
+                        <li>Dedicated manager</li>
+                        <li>Premium features</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('platinum')">Invest Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral Program -->
+    <section id="referrals" class="referral-section">
+        <div class="container">
+            <h2 class="section-title">5-Level Referral Program</h2>
+            <div class="referral-content">
+                <div class="referral-tree">
+                    <h3>Referral Tree Structure</h3>
+                    <div class="tree-level">
+                        <div class="tree-node">You</div>
+                    </div>
+                    <div class="tree-level">
+                        <div class="tree-node">Level 1</div>
+                        <div class="tree-percentage">10% Commission</div>
+                    </div>
+                    <div class="tree-level">
+                        <div class="tree-node">Level 2</div>
+                        <div class="tree-percentage">5% Commission</div>
+                    </div>
+                    <div class="tree-level">
+                        <div class="tree-node">Level 3</div>
+                        <div class="tree-percentage">3% Commission</div>
+                    </div>
+                    <div class="tree-level">
+                        <div class="tree-node">Level 4</div>
+                        <div class="tree-percentage">2% Commission</div>
+                    </div>
+                    <div class="tree-level">
+                        <div class="tree-node">Level 5</div>
+                        <div class="tree-percentage">1% Commission</div>
+                    </div>
+                </div>
+                
+                <div class="referral-info">
+                    <h3>Earn Up to 21% Commission</h3>
+                    <p>Invite friends and earn commission on their investments. The more people you refer, the more you earn!</p>
+                    
+                    <div class="referral-stats">
+                        <div class="stat-card">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">Total Referrals</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">₹0.00</div>
+                            <div class="stat-label">Referral Earnings</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Referral Code:</label>
+                        <input type="text" value="SMVPL123456" readonly>
+                        <button class="btn btn-primary" onclick="copyReferralCode()">Copy Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="plans-section">
+        <div class="container">
+            <h2 class="section-title">About SMVPL</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h3 style="color: #00d4aa; margin-bottom: 1rem;">Sri Mookambika Ventures Pvt. Ltd.</h3>
+                <p style="color: #a0aec0; font-size: 1.1rem; margin-bottom: 2rem;">
+                    We are a trusted investment platform providing secure and guaranteed returns through our multi-tier investment system. 
+                    Our mission is to help individuals grow their wealth while building a strong referral network.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                    <div>
+                        <h4 style="color: #00d4aa;">Secure Investments</h4>
+                        <p style="color: #a0aec0;">Your investments are protected with industry-standard security measures.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #00d4aa;">Guaranteed Returns</h4>
+                        <p style="color: #a0aec0;">Fixed returns on all investment plans with transparent terms.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #00d4aa;">24/7 Support</h4>
+                        <p style="color: #a0aec0;">Round-the-clock customer support for all your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div id="dashboard" class="dashboard">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="sidebar">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#dashboard-main" class="active" onclick="showDashboardSection('main')">Dashboard</a></li>
+                        <li><a href="#my-investments" onclick="showDashboardSection('investments')">My Investments</a></li>
+                        <li><a href="#referrals" onclick="showDashboardSection('referrals')">Referrals</a></li>
+                        <li><a href="#wallet" onclick="showDashboardSection('wallet')">Wallet</a></li>
+                        <li><a href="#withdrawals" onclick="showDashboardSection('withdrawals')">Withdrawals</a></li>
+                        <li><a href="#support" onclick="showDashboardSection('support')">Support</a></li>
+                        <li><a href="#profile" onclick="showDashboardSection('profile')">Profile</a></li>
+                        <li><a href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <!-- Dashboard Main -->
+                    <div id="dashboard-main" class="dashboard-section">
+                        <h2>Dashboard Overview</h2>
+                        <div class="wallet-section">
+                            <div class="wallet-card">
+                                <div class="wallet-amount">₹0.00</div>
+                                <div class="wallet-label">Available Balance</div>
+                            </div>
+                            <div class="wallet-card">
+                                <div class="wallet-amount">₹0.00</div>
+                                <div class="wallet-label">Total Earnings</div>
+                            </div>
+                            <div class="wallet-card">
+                                <div class="wallet-amount">0</div>
+                                <div class="wallet-label">Active Investments</div>
+                            </div>
+                            <div class="wallet-card">
+                                <div class="wallet-amount">0</div>
+                                <div class="wallet-label">Total Referrals</div>
+                            </div>
+                        </div>
+                        
+                        <h3>Recent Activity</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Today</td>
+                                    <td>Account Created</td>
+                                    <td>₹0.00</td>
+                                    <td>Completed</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- My Investments -->
+                    <div id="my-investments" class="dashboard-section hidden">
+                        <h2>My Investments</h2>
+                        <p>No active investments yet. <a href="#plans" onclick="showPlans()">Browse investment plans</a></p>
+                    </div>
+                    
+                    <!-- Referrals -->
+                    <div id="referrals" class="dashboard-section hidden">
+                        <h2>Referral Management</h2>
+                        <div class="referral-stats">
+                            <div class="stat-card">
+                                <div class="stat-value">0</div>
+                                <div class="stat-label">Total Referrals</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">₹0.00</div>
+                                <div class="stat-label">Referral Earnings</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Referral Code:</label>
+                            <input type="text" value="SMVPL123456" readonly>
+                            <button class="btn btn-primary" onclick="copyReferralCode()">Copy Code</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Wallet -->
+                    <div id="wallet" class="dashboard-section hidden">
+                        <h2>Wallet Management</h2>
+                        <div class="form-section active">
+                            <h3>Add Funds</h3>
+                            <div class="form-group">
+                                <label>Amount (₹)</label>
+                                <input type="number" placeholder="Enter amount" min="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Method</label>
+                                <select>
+                                    <option>UPI</option>
+                                    <option>Credit Card</option>
+                                    <option>Debit Card</option>
+                                    <option>Net Banking</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary">Add Funds</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Withdrawals -->
+                    <div id="withdrawals" class="dashboard-section hidden">
+                        <h2>Withdrawal Requests</h2>
+                        <div class="form-section active">
+                            <h3>Request Withdrawal</h3>
+                            <div class="form-group">
+                                <label>Amount (₹)</label>
+                                <input type="number" placeholder="Minimum ₹100" min="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Method</label>
+                                <select>
+                                    <option>Bank Transfer</option>
+                                    <option>UPI</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary">Request Withdrawal</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Support -->
+                    <div id="support" class="dashboard-section hidden">
+                        <h2>Support Center</h2>
+                        <div class="form-section active">
+                            <h3>Create Support Ticket</h3>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <input type="text" placeholder="Enter subject">
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea rows="5" placeholder="Describe your issue"></textarea>
+                            </div>
+                            <button class="btn btn-primary">Submit Ticket</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile -->
+                    <div id="profile" class="dashboard-section hidden">
+                        <h2>Profile Settings</h2>
+                        <div class="form-section active">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" value="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" value="john@example.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" value="+91 9876543210">
+                                </div>
+                                <div class="form-group">
+                                    <label>Referral Code</label>
+                                    <input type="text" value="REF123456" readonly>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary">Update Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="form-section hidden">
+        <div class="container">
+            <div style="max-width: 400px; margin: 0 auto; background: #1a1f3a; padding: 2rem; border-radius: 12px;">
+                <h2 style="text-align: center; color: #00d4aa; margin-bottom: 2rem;">Login to SMVPL</h2>
+                <div class="form-group">
+                    <label>Email or Phone</label>
+                    <input type="text" placeholder="Enter email or phone">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password">
+                </div>
+                <div class="form-group">
+                    <label>2FA Code (Optional)</label>
+                    <input type="text" placeholder="Enter 2FA code">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="login()">Login</button>
+                <p style="text-align: center; margin-top: 1rem; color: #a0aec0;">
+                    Don't have an account? <a href="#" onclick="showRegisterForm()" style="color: #00d4aa;">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" class="form-section hidden">
+        <div class="container">
+            <div style="max-width: 500px; margin: 0 auto; background: #1a1f3a; padding: 2rem; border-radius: 12px;">
+                <h2 style="text-align: center; color: #00d4aa; margin-bottom: 2rem;">Join SMVPL</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" placeholder="Enter phone number">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email address">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create password">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Referral Code (Optional)</label>
+                    <input type="text" placeholder="Enter referral code">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="register()">Create Account</button>
+                <p style="text-align: center; margin-top: 1rem; color: #a0aec0;">
+                    Already have an account? <a href="#" onclick="window.location.href='login.html'" style="color: #00d4aa;">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section, .form-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.remove('hidden');
+            }
+            
+            // Update navigation
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Auth functions
+        function showLoginForm() {
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+        }
+
+        function showRegisterForm() {
+            document.getElementById('register-form').classList.remove('hidden');
+            document.getElementById('login-form').classList.add('hidden');
+        }
+
+        function login() {
+            // Simulate login
+            alert('Login successful! Redirecting to dashboard...');
+            showDashboard();
+        }
+
+        function register() {
+            // Simulate registration
+            alert('Registration successful! Please login to continue.');
+            showLoginForm();
+        }
+
+        function logout() {
+            alert('Logged out successfully!');
+            showHome();
+        }
+
+        function showDashboard() {
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.querySelector('.hero').classList.add('hidden');
+            document.querySelector('#plans').classList.add('hidden');
+            document.querySelector('#referrals').classList.add('hidden');
+            document.querySelector('#about').classList.add('hidden');
+        }
+
+        function showHome() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.querySelector('.hero').classList.remove('hidden');
+            document.querySelector('#plans').classList.remove('hidden');
+            document.querySelector('#referrals').classList.remove('hidden');
+            document.querySelector('#about').classList.remove('hidden');
+        }
+
+        function showPlans() {
+            showHome();
+            document.querySelector('#plans').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Dashboard navigation
+        function showDashboardSection(sectionId) {
+            // Hide all dashboard sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update sidebar
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Investment plan selection
+        function selectPlan(plan) {
+            const planNames = {
+                'bronze': 'Bronze Plan (₹399)',
+                'silver': 'Silver Plan (₹999)',
+                'gold': 'Gold Plan (₹2,999)',
+                'platinum': 'Platinum Plan (₹9,999)'
+            };
+            
+            alert(`Selected ${planNames[plan]}! This would redirect to the payment gateway for secure payment processing.`);
+        }
+
+        // Referral code copy
+        function copyReferralCode() {
+            navigator.clipboard.writeText('SMVPL123456');
+            alert('Referral code copied to clipboard!');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up navigation
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('href').substring(1);
+                    if (sectionId === 'home') {
+                        showHome();
+                    } else {
+                        showSection(sectionId);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>Sri Mookambika Ventures Private Limited (SMVPL) is a trusted and registered company dedicated to providing financial growth opportunities through innovative business models. Our vision is to empower individuals by offering easy and sustainable income-generating solutions.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Our Company</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About us</a></li>
+                    <li><a href="#contact">Contact us</a></li>
+                    <li><a href="#">Image Gallery</a></li>
+                    <li><a href="#">Video Gallery</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Company Policies</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Return And Refund Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Get In Touch</h4>
+                <div class="contact-info">
+                    <i>📞</i>
+                    <span>+91 7349479477</span>
+                </div>
+                <div class="contact-info">
+                    <i>✉️</i>
+                    <span>info@smvpl.com</span>
+                </div>
+                <div class="contact-info">
+                    <i>📍</i>
+                    <span>#08, Krantiveera Sangolli Rayanna Road, Opposite to ICICI Bank Prashanth Nagar Circle, Amarajyoti Nagar, Bangalore 560079</span>
+                </div>
+                
+                <h4 style="margin-top: 2rem;">Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">📺</a>
+                    <a href="#" class="social-icon">💼</a>
+                    <a href="#" class="social-icon">📌</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>Copyright © 2025 SRI MOOKAMBIKA VENTURES PRIVATE LIMITED All Rights Reserved. Designed & Developed by Web Digital Mantra Pvt Ltd.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.querySelector('.scroll-to-top');
+            if (window.pageYOffset > 300) {
+                scrollButton.style.display = 'flex';
+            } else {
+                scrollButton.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
